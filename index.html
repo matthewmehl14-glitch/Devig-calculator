@@ -8,15 +8,15 @@
         :root {
             --bg-color: #0b111a;
             --card-bg: #121921;
-            --neon-green: #00ff88;
-            --dark-green: #004d29;
+            --neon-blue: #00d4ff;
+            --dark-blue: #004e66;
             --text-main: #ffffff;
-            --text-muted: #4b5563;
+            --text-muted: #64748b;
             --border-color: #1f2937;
         }
 
         html {
-            font-size: 18px; 
+            font-size: 18px;
         }
 
         body {
@@ -35,7 +35,7 @@
         .calculator-card {
             background: var(--card-bg);
             border: 1px solid var(--border-color);
-            border-top: 3px solid var(--neon-green);
+            border-top: 3px solid var(--neon-blue);
             border-radius: 12px;
             padding: 40px;
             width: 100%;
@@ -44,12 +44,12 @@
         }
 
         .header-tag {
-            color: var(--neon-green);
+            color: var(--neon-blue);
             font-size: 0.8rem;
             letter-spacing: 2px;
             text-transform: uppercase;
             margin-bottom: 8px;
-            background: rgba(0, 255, 136, 0.1);
+            background: rgba(0, 212, 255, 0.1);
             display: inline-block;
             padding: 6px 10px;
             border-radius: 4px;
@@ -72,9 +72,18 @@
 
         .divider {
             height: 2px;
-            background: var(--neon-green);
+            background: var(--neon-blue);
             margin-bottom: 30px;
-            box-shadow: 0 0 10px var(--neon-green);
+            box-shadow: 0 0 10px rgba(0, 212, 255, 0.7);
+        }
+
+        .section-label {
+            color: var(--text-muted);
+            font-size: 0.85rem;
+            letter-spacing: 1.5px;
+            margin-bottom: 12px;
+            font-weight: bold;
+            text-transform: uppercase;
         }
 
         .input-grid {
@@ -93,7 +102,7 @@
             border: 1px solid var(--border-color);
             border-radius: 8px;
             padding: 20px;
-            border-top: 1px solid rgba(0, 255, 136, 0.3);
+            border-top: 1px solid rgba(0, 212, 255, 0.3);
             position: relative;
             display: flex;
             flex-direction: column;
@@ -118,8 +127,9 @@
             font-weight: bold;
             outline: none;
             text-align: left;
+            box-sizing: border-box;
         }
-        
+
         .currency-symbol {
             position: absolute;
             left: 20px;
@@ -129,33 +139,19 @@
             color: var(--text-muted);
             pointer-events: none;
         }
-        
+
         .has-currency input {
             padding-left: 35px;
-        }
-
-        .percent-symbol {
-            position: absolute;
-            right: 20px;
-            bottom: 40px;
-            font-size: 2.4rem;
-            font-weight: bold;
-            color: var(--text-muted);
-            pointer-events: none;
-        }
-
-        .has-percent input {
-            padding-right: 45px;
         }
 
         .input-group input::placeholder {
             color: #2d3748;
         }
 
-        input[type=number]::-webkit-inner-spin-button, 
-        input[type=number]::-webkit-outer-spin-button { 
-            -webkit-appearance: none; 
-            margin: 0; 
+        input[type=number]::-webkit-inner-spin-button,
+        input[type=number]::-webkit-outer-spin-button {
+            -webkit-appearance: none;
+            margin: 0;
         }
 
         .toggle-btn {
@@ -170,16 +166,17 @@
             text-transform: uppercase;
             user-select: none;
             font-weight: bold;
+            transition: color 0.15s;
         }
 
         .toggle-btn:hover {
-            color: var(--neon-green);
+            color: var(--neon-blue);
         }
 
         .btn-calc {
             width: 100%;
-            background: var(--neon-green);
-            color: #000;
+            background: var(--neon-blue);
+            color: #041019;
             border: none;
             padding: 20px;
             font-size: 1.3rem;
@@ -191,6 +188,10 @@
             transition: all 0.2s;
             margin-bottom: 12px;
             margin-top: 10px;
+        }
+
+        .btn-calc:hover {
+            filter: brightness(1.1);
         }
 
         .btn-calc:active {
@@ -209,6 +210,12 @@
             cursor: pointer;
             text-transform: uppercase;
             font-weight: bold;
+            transition: border-color 0.15s, color 0.15s;
+        }
+
+        .btn-clear:hover {
+            border-color: var(--neon-blue);
+            color: var(--text-main);
         }
 
         #results {
@@ -227,15 +234,15 @@
 
         .result-val {
             font-weight: bold;
-            color: var(--neon-green);
+            color: var(--neon-blue);
         }
 
         .kelly-highlight {
             margin-top: 20px;
-            background: rgba(0, 255, 136, 0.1);
+            background: rgba(0, 212, 255, 0.09);
             padding: 20px;
             border-radius: 8px;
-            border: 1px solid var(--dark-green);
+            border: 1px solid var(--dark-blue);
             text-align: center;
         }
 
@@ -251,7 +258,7 @@
 
         .kelly-highlight .val {
             font-size: 1.6rem;
-            color: var(--neon-green);
+            color: var(--neon-blue);
             font-weight: bold;
             line-height: 1.5;
         }
@@ -264,6 +271,111 @@
             border-color: #660000;
         }
 
+        /* --- UNIVERSAL ODDS CONVERTER --- */
+        .converter-box {
+            background: #0d131a;
+            border: 1px solid var(--border-color);
+            border-top: 1px solid rgba(0, 212, 255, 0.3);
+            border-radius: 8px;
+            overflow: hidden;
+        }
+
+        .converter-input-wrap {
+            padding: 20px;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .converter-input-wrap label {
+            display: block;
+            color: var(--text-muted);
+            font-size: 0.85rem;
+            letter-spacing: 1.5px;
+            margin-bottom: 10px;
+            text-transform: uppercase;
+            font-weight: bold;
+        }
+
+        .converter-input-wrap input {
+            width: 100%;
+            background: #141d29;
+            border: 1px solid var(--border-color);
+            border-radius: 6px;
+            padding: 12px 14px;
+            color: var(--text-main);
+            font-size: 1.8rem;
+            font-weight: bold;
+            outline: none;
+            box-sizing: border-box;
+            transition: border-color 0.15s, box-shadow 0.15s;
+        }
+
+        .converter-input-wrap input:focus {
+            border-color: var(--neon-blue);
+            box-shadow: 0 0 0 2px rgba(0, 212, 255, 0.18);
+        }
+
+        .converter-input-wrap input::placeholder {
+            color: #2d3748;
+        }
+
+        .detected-format {
+            margin-top: 8px;
+            font-size: 0.85rem;
+            color: var(--neon-blue);
+            font-family: monospace;
+            min-height: 1.2em;
+            letter-spacing: 0.5px;
+        }
+
+        .detected-format.muted {
+            color: var(--text-muted);
+        }
+
+        .detected-format.error {
+            color: #ff4444;
+        }
+
+        .converter-rows {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .conv-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 16px 20px;
+            border-bottom: 1px solid var(--border-color);
+            font-size: 1.05rem;
+        }
+
+        .conv-row:last-child {
+            border-bottom: none;
+        }
+
+        .conv-label {
+            color: #cbd5e1;
+            font-weight: 500;
+        }
+
+        .conv-val {
+            font-weight: 700;
+            color: var(--neon-blue);
+            font-size: 1.15rem;
+            font-variant-numeric: tabular-nums;
+        }
+
+        .conv-val.empty {
+            color: var(--text-muted);
+        }
+
+        .converter-note {
+            margin-top: 12px;
+            font-size: 0.78rem;
+            line-height: 1.5;
+            color: var(--text-muted);
+        }
+
         @media (max-width: 600px) {
             body {
                 padding: 0;
@@ -272,7 +384,7 @@
                 border-radius: 0;
                 border-left: none;
                 border-right: none;
-                border-top: 4px solid var(--neon-green);
+                border-top: 4px solid var(--neon-blue);
                 padding: 30px 20px 50px 20px;
                 min-height: 100vh;
             }
@@ -280,7 +392,7 @@
                 gap: 12px;
             }
             .input-group input {
-                font-size: 2.2rem; 
+                font-size: 2.2rem;
             }
             .currency-symbol {
                 font-size: 2.2rem;
@@ -289,14 +401,6 @@
             }
             .has-currency input {
                 padding-left: 30px;
-            }
-            .percent-symbol {
-                font-size: 2.2rem;
-                bottom: 39px;
-                right: 15px;
-            }
-            .has-percent input {
-                padding-right: 35px;
             }
         }
     </style>
@@ -307,10 +411,10 @@
         <div class="header-tag">Multiplicative Devig Engine</div>
         <h1>No-Vig Calculator</h1>
         <div class="subtitle">// STRIPS BOOKMAKER MARGIN &rarr; FAIR ODDS</div>
-        
+
         <div class="divider"></div>
 
-        <div style="color: var(--text-muted); font-size: 0.85rem; letter-spacing: 1.5px; margin-bottom: 12px; font-weight: bold;">UNIT SIZE SETUP</div>
+        <div class="section-label">Unit Size Setup</div>
         <div class="input-grid input-full">
             <div class="input-group has-currency" style="padding-bottom: 20px;">
                 <label>Base Unit Size</label>
@@ -319,7 +423,7 @@
             </div>
         </div>
 
-        <div style="color: var(--text-muted); font-size: 0.85rem; letter-spacing: 1.5px; margin-bottom: 12px; font-weight: bold; margin-top: 25px;">SHARP ODDS INPUT (e.g. Pinnacle)</div>
+        <div class="section-label" style="margin-top: 25px;">Sharp Odds Input (e.g. Pinnacle)</div>
         <div class="input-grid">
             <div class="input-group">
                 <label>Side 1</label>
@@ -333,7 +437,7 @@
             </div>
         </div>
 
-        <div style="color: var(--text-muted); font-size: 0.85rem; letter-spacing: 1.5px; margin-bottom: 12px; font-weight: bold; margin-top: 25px;">AVAILABLE ODDS (YOUR BOOK)</div>
+        <div class="section-label" style="margin-top: 25px;">Available Odds (Your Book)</div>
         <div class="input-grid">
             <div class="input-group">
                 <label>Side 1 Odds</label>
@@ -363,7 +467,7 @@
                 <span>Total Implied (Vig)</span>
                 <span class="result-val" id="res-vig"></span>
             </div>
-            
+
             <div id="kelly-container1" class="kelly-highlight" style="display:none;">
                 <span>Side 1: Edge & Half-Kelly</span>
                 <div class="val" id="res-kelly1"></div>
@@ -375,39 +479,52 @@
             </div>
         </div>
 
-        <!-- NEW QUICK CONVERTER SECTION -->
+        <!-- UNIVERSAL ODDS CONVERTER -->
         <div class="divider" style="margin-top: 40px;"></div>
-        <div style="color: var(--text-muted); font-size: 0.85rem; letter-spacing: 1.5px; margin-bottom: 12px; font-weight: bold; text-transform: uppercase;">Quick Converter</div>
-        <div class="input-grid">
-            <div class="input-group">
-                <label>American Odds</label>
-                <input type="number" id="conv-amer" placeholder="-110" step="1" oninput="runConverter('amer')">
-                <div class="toggle-btn" onclick="toggleSign('conv-amer')">+/- Toggle</div>
+        <div class="section-label">Odds Converter</div>
+
+        <div class="converter-box">
+            <div class="converter-input-wrap">
+                <label for="conv-input">Enter Odds</label>
+                <input type="text" id="conv-input" placeholder="e.g. -110, 1.94, 47/50, 51.5%" autocomplete="off" oninput="runUniversalConverter()">
+                <div id="conv-detected" class="detected-format muted">Enter any odds format</div>
             </div>
-            <div class="input-group has-percent">
-                <label>Implied Prob</label>
-                <input type="number" id="conv-prob" placeholder="52.38" step="0.01" oninput="runConverter('prob')">
-                <span class="percent-symbol">%</span>
-                <!-- Invisible toggle button to keep both boxes exactly the same height -->
-                <div class="toggle-btn" style="visibility: hidden;">+/- Toggle</div>
+
+            <div class="converter-rows">
+                <div class="conv-row">
+                    <span class="conv-label">Decimal</span>
+                    <span class="conv-val empty" id="out-decimal">—</span>
+                </div>
+                <div class="conv-row">
+                    <span class="conv-label">American</span>
+                    <span class="conv-val empty" id="out-american">—</span>
+                </div>
+                <div class="conv-row">
+                    <span class="conv-label">Fractional</span>
+                    <span class="conv-val empty" id="out-fractional">—</span>
+                </div>
+                <div class="conv-row">
+                    <span class="conv-label">Implied</span>
+                    <span class="conv-val empty" id="out-implied">—</span>
+                </div>
             </div>
         </div>
 
+        <div class="converter-note">
+            Mix and match American, decimal, fractional, or implied probability (%). For decimal odds higher than 100, include a decimal point (e.g. 105.0) or it will be read as American odds.
+        </div>
     </div>
 
     <script>
         function toggleSign(elementId) {
             let el = document.getElementById(elementId);
             let val = parseFloat(el.value);
-            
+
             if (isNaN(val)) {
                 el.value = -110;
             } else if (val !== 0) {
                 el.value = val * -1;
             }
-            
-            // Fires an input event so the quick converter auto-calculates when you tap the toggle
-            el.dispatchEvent(new Event('input'));
         }
 
         function americanToProb(odds) {
@@ -417,20 +534,11 @@
 
         function probToAmerican(prob) {
             if (prob > 0.5) {
-                let odds = Math.round(- (prob * 100) / (1 - prob));
+                let odds = Math.round(-(prob * 100) / (1 - prob));
                 return odds > 0 ? "+" + odds : odds;
             } else {
                 let odds = Math.round(((1 - prob) * 100) / prob);
                 return "+" + odds;
-            }
-        }
-        
-        // Formats American odds purely as an integer (strips the "+" string) for number input fields
-        function probToAmericanNum(prob) {
-            if (prob > 0.5) {
-                return Math.round(- (prob * 100) / (1 - prob));
-            } else {
-                return Math.round(((1 - prob) * 100) / prob);
             }
         }
 
@@ -439,72 +547,209 @@
             return (100 / Math.abs(odds)) + 1;
         }
 
+        function decimalToAmerican(dec) {
+            if (dec >= 2) {
+                return "+" + Math.round((dec - 1) * 100);
+            } else {
+                return String(Math.round(-100 / (dec - 1)));
+            }
+        }
+
+        // Converts decimal profit (dec - 1) to a clean reduced fraction using continued fractions
+        function decimalToFractional(dec) {
+            let x = dec - 1;
+            if (x <= 0) return "—";
+
+            const maxDen = 100;
+            let h1 = 1, h2 = 0;
+            let k1 = 0, k2 = 1;
+            let b = x;
+
+            for (let i = 0; i < 20; i++) {
+                let a = Math.floor(b);
+                let aux = h1;
+                h1 = a * h1 + h2;
+                h2 = aux;
+
+                aux = k1;
+                k1 = a * k1 + k2;
+                k2 = aux;
+
+                if (k1 > maxDen) {
+                    h1 = h2;
+                    k1 = k2;
+                    break;
+                }
+
+                if (Math.abs(x - h1 / k1) < 1e-6) break;
+                let rem = b - a;
+                if (rem < 1e-9) break;
+                b = 1 / rem;
+            }
+
+            return `${h1}/${k1}`;
+        }
+
+        function formatDecimal(dec) {
+            // Show 2 decimals if clean (e.g. 1.94, 2.00), up to 4 if repeating (e.g. 1.6667)
+            let rounded2 = Math.round(dec * 100) / 100;
+            if (Math.abs(dec - rounded2) < 0.0001) {
+                return dec.toFixed(2);
+            }
+            return parseFloat(dec.toFixed(4)).toString();
+        }
+
+        function setConverterOutput(dec, detectedText, stateClass) {
+            const detectedEl = document.getElementById('conv-detected');
+            const outDec = document.getElementById('out-decimal');
+            const outAmer = document.getElementById('out-american');
+            const outFrac = document.getElementById('out-fractional');
+            const outImp = document.getElementById('out-implied');
+
+            detectedEl.textContent = detectedText;
+            detectedEl.className = 'detected-format' + (stateClass ? ' ' + stateClass : '');
+
+            if (dec === null || !isFinite(dec) || dec <= 1) {
+                [outDec, outAmer, outFrac, outImp].forEach(el => {
+                    el.textContent = '—';
+                    el.classList.add('empty');
+                });
+                return;
+            }
+
+            let impliedPct = (1 / dec) * 100;
+
+            outDec.textContent = formatDecimal(dec);
+            outAmer.textContent = decimalToAmerican(dec);
+            outFrac.textContent = decimalToFractional(dec);
+            outImp.textContent = `${impliedPct.toFixed(2)}%`;
+
+            [outDec, outAmer, outFrac, outImp].forEach(el => el.classList.remove('empty'));
+        }
+
+        function runUniversalConverter() {
+            const raw = document.getElementById('conv-input').value.trim();
+
+            if (!raw) {
+                setConverterOutput(null, 'Enter any odds format', 'muted');
+                return;
+            }
+
+            // 1. Implied Probability (ends with %)
+            if (raw.endsWith('%')) {
+                const numStr = raw.slice(0, -1).trim();
+                const pct = Number(numStr);
+                if (!numStr || isNaN(pct) || pct <= 0 || pct >= 100) {
+                    setConverterOutput(null, 'Invalid probability (must be 0%–100%)', 'error');
+                    return;
+                }
+                const dec = 100 / pct;
+                setConverterOutput(dec, 'Implied Probability', '');
+                return;
+            }
+
+            // 2. Fractional Odds (contains /)
+            if (raw.includes('/')) {
+                const parts = raw.split('/');
+                if (parts.length !== 2) {
+                    setConverterOutput(null, 'Invalid fractional format', 'error');
+                    return;
+                }
+                const num = Number(parts[0].trim());
+                const den = Number(parts[1].trim());
+                if (!parts[0].trim() || !parts[1].trim() || isNaN(num) || isNaN(den) || num <= 0 || den <= 0) {
+                    setConverterOutput(null, 'Invalid fractional odds', 'error');
+                    return;
+                }
+                const dec = (num / den) + 1;
+                setConverterOutput(dec, 'Fractional', '');
+                return;
+            }
+
+            // 3. American or Decimal
+            const val = Number(raw);
+            if (isNaN(val)) {
+                setConverterOutput(null, 'Invalid format', 'error');
+                return;
+            }
+
+            const hasSign = raw.startsWith('+') || raw.startsWith('-');
+            const hasDot = raw.includes('.');
+
+            if (hasSign) {
+                if (val > -100 && val < 100) {
+                    setConverterOutput(null, 'American odds must be ≤ -100 or ≥ +100', 'error');
+                    return;
+                }
+                const dec = americanToDecimal(val);
+                setConverterOutput(dec, 'American', '');
+                return;
+            }
+
+            if (hasDot) {
+                if (val <= 1) {
+                    setConverterOutput(null, 'Decimal odds must be greater than 1.00', 'error');
+                    return;
+                }
+                setConverterOutput(val, 'Decimal', '');
+                return;
+            }
+
+            // Plain integer without sign or decimal point
+            if (val >= 100) {
+                const dec = americanToDecimal(val);
+                setConverterOutput(dec, 'American', '');
+                return;
+            }
+
+            if (val > 1 && val < 100) {
+                setConverterOutput(val, 'Decimal', '');
+                return;
+            }
+
+            setConverterOutput(null, 'Invalid odds value', 'error');
+        }
+
         function clearFields() {
             document.getElementById('unitSize').value = '';
             document.getElementById('sharp1').value = '-115';
             document.getElementById('sharp2').value = '-101';
             document.getElementById('avail1').value = '';
             document.getElementById('avail2').value = '';
-            document.getElementById('conv-amer').value = '';
-            document.getElementById('conv-prob').value = '';
+            document.getElementById('conv-input').value = '';
+            runUniversalConverter();
             document.getElementById('results').style.display = 'none';
             window.scrollTo(0, 0);
-        }
-
-        function runConverter(source) {
-            let amerEl = document.getElementById('conv-amer');
-            let probEl = document.getElementById('conv-prob');
-
-            if (source === 'amer') {
-                let val = parseFloat(amerEl.value);
-                if (isNaN(val) || val === 0) {
-                    probEl.value = '';
-                    return;
-                }
-                let prob = americanToProb(val);
-                probEl.value = (prob * 100).toFixed(2);
-            } 
-            else if (source === 'prob') {
-                let val = parseFloat(probEl.value);
-                if (isNaN(val) || val <= 0 || val >= 100) {
-                    amerEl.value = '';
-                    return;
-                }
-                let prob = val / 100;
-                amerEl.value = probToAmericanNum(prob);
-            }
         }
 
         function calculateKellyAndEdge(trueProb, availOdds, containerId, textId, unitSize) {
             const container = document.getElementById(containerId);
             const textEl = document.getElementById(textId);
-            
+
             if (isNaN(availOdds)) {
                 container.style.display = 'none';
                 return;
             }
 
             let dec = americanToDecimal(availOdds);
-            let b = dec - 1; 
-            
+            let b = dec - 1;
             let edge = (trueProb * dec) - 1;
-            
             let kelly = (trueProb * b - (1 - trueProb)) / b;
             let halfKelly = (kelly / 2) * 100;
 
             container.style.display = 'block';
-            
+
             if (edge > 0) {
                 container.classList.remove('negative-bg');
                 textEl.classList.remove('negative-ev');
-                
+
                 let recommendation = `${halfKelly.toFixed(2)} Units`;
-                
+
                 if (unitSize > 0) {
                     let dollarWager = halfKelly * unitSize;
                     recommendation += ` ($${dollarWager.toFixed(2)})`;
                 }
-                
+
                 textEl.innerHTML = `+${(edge * 100).toFixed(2)}% EV <br> ${recommendation}`;
             } else {
                 container.classList.add('negative-bg');
@@ -543,7 +788,7 @@
             calculateKellyAndEdge(trueP2, a2, 'kelly-container2', 'res-kelly2', unitSize);
 
             document.getElementById('results').style.display = 'block';
-            
+
             setTimeout(() => {
                 document.getElementById('results').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
             }, 100);
